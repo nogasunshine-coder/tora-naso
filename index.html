@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע בפרשת נשא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging Torah review for a 4th grader
+   IDEA: an explorer's trail of leaves leading to a treasure chest
+   PICTURE: one big question card at a time, the leaf trail above it
+   COLOUR and TYPE: cream paper, forest green, sky blue, sun yellow; Rubik, large
+   LAYOUT: single centered column, max 640px, huge tap targets */
+:root{color-scheme:light;--bg:#f8f0dc;--ink:#1d2b4f;--forest:#1e4a8a;--forest-d:#14335f;--forest-l:#dce7f6;--sky:#e2c172;--sky-d:#1e4a8a;--sun:#c9a227;--sun-l:#fbf0cc;--card:#fffdf7;--line:#e3d3a8;--soft:#6b6150}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}
+body{margin:0;min-height:100vh;font-family:'Rubik','Varela Round',system-ui,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(circle at 10% 0%,rgba(201,162,39,.18) 0,transparent 40%),radial-gradient(circle at 100% 100%,rgba(30,74,138,.12) 0,transparent 45%);background-attachment:fixed;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--sky-d);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:#1d2b4f;border-bottom:4px solid var(--sun)}.brand{color:#f3d98a;font-family:'Frank Ruhl Libre',serif}.brand small{font-family:Rubik,sans-serif;font-size:.7rem;color:#e8e1cc;margin-left:8px;font-weight:500}
+.bar{max-width:640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center}.bar>*+*{margin-right:10px}
+.brand{flex:1;font-weight:800;font-size:1.05rem}
+.icon-btn{min-width:52px;height:52px;border-radius:18px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;padding:0 12px;font-weight:700;font-size:1.05rem}
+#leafNum{margin-right:6px}.icon-btn:active{transform:scale(.95)}
+h1{font-family:'Frank Ruhl Libre',serif;color:#f3d98a;font-size:2.1rem;font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.1;margin:22px 0 6px;text-wrap:balance;font-weight:800}
+.lead{font-size:1.1rem;margin:0 0 18px;color:var(--soft)}
+.hero{display:flex;flex-direction:column;text-align:center;align-items:center;background:linear-gradient(160deg,#1d2b4f,#2c4d8a);color:#e8eefb;border-radius:28px;padding:18px;margin-top:16px;border:3px solid var(--sun);box-shadow:inset 0 0 0 6px rgba(243,217,138,.15)}.hero .lead{color:#e8eefb}
+.hero .big{font-size:4rem;animation:floaty 2.6s ease-in-out infinite}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:12px;gap:12px}
+@media(max-width:380px){.topics{grid-template-columns:minmax(0,1fr)}}
+.topic{border:3px solid;border-radius:26px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.08);position:relative;min-height:150px;justify-content:center}
+.topic:active{transform:translateY(3px);box-shadow:none}
+.topic .em{font-size:2.6rem;margin-bottom:6px}
+.topic b{font-size:1.15rem;margin-bottom:4px}
+.topic small{font-size:.85rem;color:var(--soft)}
+.done-chip{position:absolute;top:8px;left:8px;background:var(--sun);border-radius:999px;padding:2px 8px;font-size:.8rem;font-weight:700}
+.all{width:100%;margin:14px 0;background:var(--forest);color:#fff;border:0;border-radius:26px;padding:18px;font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--forest-d)}
+.all:active{transform:translateY(4px);box-shadow:none}
+/* trail */
+.trail{margin:16px 0 6px;display:flex;align-items:center}.chest{margin-right:8px}
+.track{position:relative;flex:1;height:18px;border-radius:999px;background:#efe3c2;border:2px solid var(--line)}
+.fill{position:absolute;top:0;bottom:0;right:0;border-radius:999px;background:linear-gradient(90deg,#e2c172,#c9a227);transition:width .5s}
+.bug{position:absolute;top:-17px;font-size:1.6rem;transition:right .5s;transform:translateX(50%)}
+.chest{font-size:2.2rem}
+.leaves{display:flex;flex-wrap:wrap;justify-content:center;font-size:1.15rem;margin-bottom:4px}
+.leaves span{transition:.3s;margin:0 1.5px}.leaves .off{filter:grayscale(1);opacity:.3}
+.count{text-align:center;color:var(--soft);font-size:.9rem;margin:2px 0 10px}
+/* card */
+.card{background:var(--card);border-radius:30px;border:3px solid var(--line);border-top:10px solid var(--sun);padding:20px 16px;box-shadow:0 6px 0 rgba(31,71,44,.08);animation:rise .35s ease-out both}
+.kind{display:inline-block;background:var(--sun-l);border:2px solid #ffec99;border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:700;margin-bottom:10px}
+.q-em{font-size:3rem;text-align:center;line-height:1.2}
+.prompt{font-size:1.35rem;font-weight:700;line-height:1.4;margin:6px 0 16px;text-wrap:balance}
+.opts{display:grid;grid-gap:10px;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:#fff;border:3px solid var(--line);border-radius:22px;min-height:72px;padding:12px 14px;font-size:1.15rem;font-weight:700;display:flex;align-items:center;text-align:right;line-height:1.35;box-shadow:0 4px 0 var(--line)}
+.opts.two .opt{flex-direction:column;justify-content:center;text-align:center;font-size:1.2rem}
+.opt .e{font-size:1.9rem;flex:none;margin-left:10px}.opts.two .opt .e{margin:0 0 4px}
+.opt:active{transform:translateY(3px);box-shadow:none}
+.opt.tried{opacity:.45;background:#f5f2ea;box-shadow:none}
+.opt.right{background:var(--forest-l);border-color:var(--forest);box-shadow:0 4px 0 var(--forest);animation:pop .35s}
+.glow{animation:glow 1.4s ease-in-out infinite;border-color:var(--sun)!important}
+.shake{animation:shake .45s ease-in-out}
+/* fill */
+.sentence{font-size:1.4rem;line-height:2.1;font-weight:500;margin:4px 0 18px}
+.blank{display:inline-block;min-width:5.5em;padding:0 10px;margin:0 4px;border-bottom:4px dashed var(--forest);border-radius:10px;background:#fffaf0;text-align:center;font-weight:800;line-height:1.6}
+.blank.ok{background:var(--forest-l);border-bottom-style:solid}
+.blank.no{background:var(--sun-l);border-color:var(--sun)}
+.bank{display:flex;flex-wrap:wrap;justify-content:center;padding:9px;background:#f6ecd2;border-radius:22px;border:2px dashed var(--sun)}
+.word{background:#fff;border:3px solid var(--sky);border-radius:18px;padding:10px 18px;font-size:1.2rem;font-weight:700;min-height:56px;margin:5px;box-shadow:0 4px 0 var(--sky)}
+.word:active{transform:translateY(3px);box-shadow:none}
+.word.used{opacity:.35;box-shadow:none}
+/* sort */
+.item{margin:0 auto 14px;max-width:280px;background:var(--sun-l);border:3px solid #ffec99;border-radius:26px;padding:14px;text-align:center}
+.item .e{font-size:3.2rem;display:block}
+.item b{font-size:1.4rem}
+.item small{display:block;color:var(--soft);font-size:.85rem;margin-top:4px}
+.cats{display:grid;grid-gap:10px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cats.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cat{background:#fff;border:3px solid #b9cbe6;border-radius:22px;padding:10px 6px;min-height:96px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 #b9cbe6}
+.cat:active{transform:translateY(3px);box-shadow:none}
+.cat .e{font-size:2rem}
+.cat b{font-size:1.05rem;text-align:center;line-height:1.25}
+.chips{margin-top:4px;display:flex;flex-wrap:wrap;justify-content:center;font-size:1.2rem;min-height:1.4rem}
+.cats.c5 .cat:last-child{grid-column:1/-1}
+/* feedback */
+.hint{margin-top:14px;background:var(--sun-l);border:3px solid #ffdd55;border-radius:22px;padding:12px 14px;font-size:1.1rem;display:flex;align-items:flex-start;animation:rise .3s both}
+.hint .e{font-size:1.6rem;margin-left:10px}
+.good{margin-top:14px;background:var(--forest-l);border:3px solid var(--forest);border-radius:24px;padding:14px;text-align:center;animation:rise .3s both}
+.good .p{font-size:1.4rem;font-weight:800}
+.good .x{font-size:1rem;margin:6px 0 2px;line-height:1.45}
+.next{margin-top:12px;width:100%;background:var(--forest);color:#fff;border:0;border-radius:22px;min-height:64px;font-size:1.3rem;font-weight:800;box-shadow:0 5px 0 var(--forest-d)}
+.next:active{transform:translateY(4px);box-shadow:none}
+.ghost{margin-top:10px;width:100%;background:#fff;border:3px solid var(--line);border-radius:22px;min-height:56px;font-size:1.1rem;font-weight:700}
+.end{text-align:center;padding:26px 16px}
+.end .big{font-size:5rem;animation:floaty 2.4s ease-in-out infinite}
+.end h2{font-family:'Frank Ruhl Libre',serif;font-size:1.9rem;margin:8px 0;text-wrap:balance}
+.end p{font-size:1.15rem;margin:6px 0}
+.badge{display:inline-block;background:var(--sun-l);border:3px solid var(--sun);border-radius:999px;padding:8px 16px;font-weight:800;font-size:1.15rem;margin:10px 0}
+/* modal */
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:rgba(31,71,44,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:30px;padding:20px;animation:rise .3s both}
+.sheet h2{margin:0 0 6px;font-size:1.5rem;font-family:'Frank Ruhl Libre',serif}
+.leafcount{font-size:1.4rem;font-weight:800;background:#fff;border-radius:20px;padding:12px;text-align:center;border:2px solid var(--line);margin:10px 0}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;gap:10px}
+.bd{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 8px;text-align:center}
+.bd .e{font-size:2.2rem;display:block}
+.bd.off .e{filter:grayscale(1);opacity:.35}
+.bd.off{color:var(--soft)}
+.bd.on{border-color:var(--sun);background:var(--sun-l)}
+.reset{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:.9rem;margin-top:14px;min-height:44px}
+#fx{position:fixed;top:0;left:0;pointer-events:none;z-index:60;width:100%;height:100%}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes floaty{50%{transform:translateY(-7px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(251,203,34,0)}50%{box-shadow:0 0 0 8px rgba(251,203,34,.55)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><small>בס״ד</small> 📜 פרשת נשא</div>
+  <button class="icon-btn" id="bagBtn" aria-label="האוצר שלי">💎 <span id="leafNum">0</span></button>
+  <button class="icon-btn" id="muteBtn" aria-label="השתקה">🔊</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<canvas id="fx"></canvas>
+<script>
+window.onerror=function(m,src,l,c){var a=document.getElementById('app');if(a)a.innerHTML='<div style="background:#fff6cc;border:3px solid #fbcb22;border-radius:20px;padding:16px;margin-top:20px;font-size:16px;direction:ltr;text-align:left;word-break:break-word"><b style="display:block;direction:rtl;text-align:right;font-size:18px;margin-bottom:8px">אופס, משהו לא נטען 🙈 צלמי את המסך ושלחי</b>'+String(m).replace(/</g,'&lt;')+' (line '+l+':'+c+')</div>'};
+</script>
+<script>
+(function(){
+'use strict';
+// ---------- נתונים מתוך דף החזרה: "פרשת נשא – שאלות חזרה לקראת המבחן" ----------
+const TOPICS=[
+{id:'levi',title:'בני לוי ועבודתם',emoji:'🏕️',desc:'מי נשא מה?',bg:'#fdf6e3',bd:'#d9b45a',badge:'שומרת המשכן',questions:[
+ {id:'v1',type:'mc',e:'👥',prompt:'מי היו בני לוי?',opts:[['גרשון, קהת ומררי','🔹'],['ראובן, שמעון ויהודה','🔹'],['משה, אהרן ומרים','🔹'],['נדב, אביהוא ואלעזר','🔹']],ok:'גרשון, קהת ומררי',hint:'שלוש משפחות הלוויים שנשאו את המשכן במדבר'},
+ {id:'v2',type:'sort',prompt:'מי נשא מה? מייני כל חלק של המשכן למשפחה שנשאה אותו',hint:'גרשון – הבדים, קהת – כלי הקודש, מררי – החלקים הכבדים',
+  cats:[{id:'gershon',l:'בני גרשון',e:'🧵'},{id:'kehat',l:'בני קהת',e:'🕎'},{id:'merari',l:'בני מררי',e:'🏗️'}],
+  items:[{t:'היריעות',e:'🧵',c:'gershon',h:'היריעות הן בדים – וגרשון נשא את הבדים'},{t:'הארון',e:'📦',c:'kehat',h:'הארון הוא הכלי הקדוש ביותר'},{t:'הקרשים',e:'📏',c:'merari',h:'הקרשים כבדים מאוד'},{t:'המנורה',e:'🕎',c:'kehat'},{t:'המסך והקלעים',e:'🎪',c:'gershon',h:'גם המסך והקלעים עשויים מבד'},{t:'האדנים והבריחים',e:'⚙️',c:'merari'},{t:'השולחן',e:'🍞',c:'kehat'}]},
+ {id:'v3',type:'mc',e:'🎂',prompt:'מאיזה גיל עד איזה גיל עבדו הלוויים בנשיאת המשכן?',opts:[['מגיל 30 עד גיל 50','🔹'],['מגיל 20 עד גיל 60','🔹'],['מגיל 13 עד גיל 30','🔹'],['מגיל 50 עד גיל 70','🔹']],ok:'מגיל 30 עד גיל 50',hint:'"מבן שלושים שנה ומעלה עד בן חמישים שנה"'},
+ {id:'v4',type:'fill',s:'בני ___ נשאו את כלי הקודש על הכתף.',words:['קהת','גרשון','מררי'],ok:'קהת',hint:'הם נשאו את הארון, השולחן והמנורה'}
+]},
+{id:'camps',title:'המחנות והטהרה',emoji:'⛺',desc:'שלושת המחנות',bg:'#eef4fb',bd:'#7fa6d6',badge:'מומחית המחנות',questions:[
+ {id:'c1',type:'mc',e:'⛺',prompt:'כמה מחנות היו לעם ישראל במדבר?',opts:[['3','3️⃣'],['2','2️⃣'],['4','4️⃣'],['12','🔢']],ok:'3',hint:'מחנה סביב המשכן, מחנה הלוויים ומחנה כל העם…',x:'מחנה שכינה, מחנה לויה ומחנה ישראל.'},
+ {id:'c2',type:'mc',e:'🏕️',prompt:'מה השמות של שלושת המחנות?',opts:[['מחנה שכינה, מחנה לויה ומחנה ישראל','🔹'],['מחנה משה, מחנה אהרן ומחנה מרים','🔹'],['מחנה צפון, מחנה דרום ומחנה מזרח','🔹'],['מחנה יהודה, מחנה ראובן ומחנה דן','🔹']],ok:'מחנה שכינה, מחנה לויה ומחנה ישראל',hint:'מבפנים החוצה: מקום השכינה, הלוויים, וכל ישראל'},
+ {id:'c3',type:'sort',prompt:'"וישלחו מן המחנה" – מאילו מחנות שולחים כל אחד?',hint:'ככל שהטומאה חמורה יותר – יוצאים מיותר מחנות',
+  cats:[{id:'three',l:'מכל שלושת המחנות',e:'3️⃣'},{id:'two',l:'ממחנה שכינה וממחנה לויה',e:'2️⃣'},{id:'one',l:'רק ממחנה שכינה',e:'1️⃣'}],
+  items:[{t:'מצורע',e:'🙍',c:'three',h:'הטומאה של המצורע היא החמורה ביותר'},{t:'זב',e:'🙍',c:'two',h:'הזב יכול להישאר במחנה ישראל'},{t:'טמא לנפש',e:'🙍',c:'one',h:'הטמא למת יוצא רק ממחנה שכינה'}]},
+ {id:'c4',type:'mc',e:'❓',prompt:'מה פירוש "טמא לנפש"?',opts:[['מי שנטמא ממת','🔹'],['מי שכעס מאוד','🔹'],['מי שלא התפלל','🔹'],['מי שהיה חולה','🔹']],ok:'מי שנטמא ממת',hint:'"נפש" כאן היא אדם שנפטר'},
+ {id:'c5',type:'mc',e:'✨',prompt:'למה נצטוו להוציא את הטמאים אל מחוץ למחנה?',opts:[['כדי שהמחנה יהיה טהור, כי ה\' משרה את שכינתו בתוכו','✨'],['כי לא היה מספיק מקום','📏'],['כדי שינוחו','😴'],['כי היה חם מדי','☀️']],ok:'כדי שהמחנה יהיה טהור, כי ה\' משרה את שכינתו בתוכו',hint:'"ולא יטמאו את מחניהם אשר אני שוכן בתוכם"'}
+]},
+{id:'gezel',title:'גזל ומתנות כהונה',emoji:'⚖️',desc:'להחזיר ולתת',bg:'#fbefee',bd:'#d99a92',badge:'שומרת היושר',questions:[
+ {id:'g1',type:'mc',e:'⚖️',prompt:'אדם שנשבע לשקר ואחר כך הודה שגזל – מה הוא צריך לעשות?',opts:[['להחזיר את הגזלה, להוסיף חומש ולהביא קרבן אשם','🔹'],['רק לבקש סליחה','🔹'],['לשלם פי שניים','🔹'],['לצום יום אחד','🔹']],ok:'להחזיר את הגזלה, להוסיף חומש ולהביא קרבן אשם',hint:'יש כאן שלושה דברים: להחזיר, להוסיף, ולהביא קרבן'},
+ {id:'g2',type:'fill',s:'מעבר לגזלה עצמה, הגזלן מוסיף עוד ___ – חמישית מהערך.',words:['חומש','שקל','כבש'],ok:'חומש',hint:'המילה דומה למספר חמש'},
+ {id:'g3',type:'mc',e:'🤝',prompt:'מה הדין אם גזל מגר שנפטר ואין לו קרובים?',opts:[['נותנים את הגזלה לכהן','🔹'],['הגזלן משאיר אותה אצלו','🔹'],['נותנים לנשיא','🔹'],['זורקים אותה','🔹']],ok:'נותנים את הגזלה לכהן',hint:'כשאין למי להחזיר – התורה קובעת שזה הולך לכהן'},
+ {id:'g4',type:'mc',e:'🎁',prompt:'מה פירוש המילים "איש אשר יתן לכהן – לו יהיה"?',opts:[['מי שנותן לכהן את המתנות – יהיה לו ממון רב','🔹'],['הכהן צריך להחזיר לו את המתנה','🔹'],['רק כהן יכול לתת מתנות','🔹'],['אסור לתת מתנות לכהן','🔹']],ok:'מי שנותן לכהן את המתנות – יהיה לו ממון רב',hint:'רש"י מבטיח ברכה למי שנותן'}
+]},
+{id:'nazir',title:'הנזיר',emoji:'🍇',desc:'מה אסור ומה מביאים',bg:'#f2f5ea',bd:'#a9b87a',badge:'מומחית הנזירות',questions:[
+ {id:'z1',type:'mc',e:'👑',prompt:'מה הם שני הפירושים למילה "נזיר"?',opts:[['נזר (כתר), ולהתרחק – להיבדל','🔹'],['שמח ועצוב','🔹'],['כהן ולוי','🔹'],['גדול וקטן','🔹']],ok:'נזר (כתר), ולהתרחק – להיבדל',hint:'"נזר אלוקיו על ראשו", וגם הוא מתרחק מדברים מסוימים'},
+ {id:'z2',type:'sort',prompt:'אסור או מותר לנזיר?',hint:'שלושה דברים אסורים לנזיר: כל מה שיוצא מהגפן, גילוח השיער, וטומאת מת',
+  cats:[{id:'no',l:'אסור לנזיר',e:'🚫'},{id:'yes',l:'מותר לנזיר',e:'✅'}],
+  items:[{t:'יין',e:'🍷',c:'no'},{t:'לחם',e:'🍞',c:'yes'},{t:'ענבים וצימוקים',e:'🍇',c:'no',h:'גם ענבים יוצאים מהגפן'},{t:'מים',e:'💧',c:'yes'},{t:'לגלח את השיער',e:'💈',c:'no'},{t:'תפוח',e:'🍎',c:'yes'},{t:'להיטמא למת',e:'🚷',c:'no'}]},
+ {id:'z3',type:'mc',e:'🍇',prompt:'מה הם "חרצנים" ו"זג"?',opts:[['חרצנים – גרעיני הענב, זג – קליפת הענב','🔹'],['חרצנים – קליפת הענב, זג – גרעיני הענב','🔹'],['שני סוגים של יין','🔹'],['העלים של הגפן','🔹']],ok:'חרצנים – גרעיני הענב, זג – קליפת הענב',hint:'הזג נמצא בחוץ ומקיף את הענב, והחרצנים בפנים'},
+ {id:'z4',type:'mc',e:'⚠️',prompt:'מה מביא נזיר שנטמא בטעות בימי נזירותו?',opts:[['שני תורים או שני בני יונה, וכבש לאשם – ומתחיל את הנזירות מחדש','🔹'],['רק מתחיל את הנזירות מחדש','🔹'],['איל לשלמים בלבד','🔹'],['שום דבר','🔹']],ok:'שני תורים או שני בני יונה, וכבש לאשם – ומתחיל את הנזירות מחדש',hint:'יש כאן ציפורים, כבש – והימים הראשונים "נופלים"'},
+ {id:'z5',type:'mc',e:'🐑',prompt:'מה מביא נזיר שרוצה לסיים את ימי נזירותו?',opts:[['כבש לעולה, כבשה לחטאת ואיל לשלמים','🔹'],['שני תורים בלבד','🔹'],['פר אחד','🔹'],['סל פירות','🔹']],ok:'כבש לעולה, כבשה לחטאת ואיל לשלמים',hint:'שלושה קרבנות: עולה, חטאת ושלמים',x:'ואיתם גם סל מצות – חלות ורקיקים.'},
+ {id:'z6',type:'mc',e:'🎁',prompt:'אילו חלקים מאיל השלמים מביא הנזיר לכהן?',opts:[['הזרוע המבושלת, חלה אחת ורקיק אחד','🔹'],['הראש והרגליים','🔹'],['את כל האיל','🔹'],['רק את הצמר','🔹']],ok:'הזרוע המבושלת, חלה אחת ורקיק אחד',hint:'חלק אחד מהאיל ושני מאפים מסל המצות'},
+ {id:'z7',type:'mc',e:'💈',prompt:'מה עושים לשיער של הנזיר בסוף הנזירות?',opts:[['מגלחים אותו בפתח אוהל מועד ושמים אותו על האש שמתחת לקרבן השלמים','🔹'],['שומרים אותו בבית','🔹'],['קוברים אותו באדמה','🔹'],['נותנים אותו לכהן','🔹']],ok:'מגלחים אותו בפתח אוהל מועד ושמים אותו על האש שמתחת לקרבן השלמים',hint:'השיער מגיע אל האש שמבשלת את השלמים'}
+]},
+{id:'bracha',title:'ברכת כהנים',emoji:'🙌',desc:'יברכך ה\' וישמרך',bg:'#fdf6e3',bd:'#d9b45a',badge:'מבינה בברכה',questions:[
+ {id:'b1',type:'mc',e:'🌾',prompt:'מה פירוש המילה "יברכך"?',opts:[['שיתברך הרכוש שלך – שיהיו לך נכסים','🔹'],['שתהיה בריא','🔹'],['שתלך לישון מוקדם','🔹'],['שתצליח במבחן','🔹']],ok:'שיתברך הרכוש שלך – שיהיו לך נכסים',hint:'רש"י: "שיתברכו נכסיך"'},
+ {id:'b2',type:'mc',e:'🛡️',prompt:'מה פירוש המילה "וישמרך"?',opts:[['שלא יבואו שודדים לקחת את מה שקיבלת','🔹'],['שתשמור את השבת','🔹'],['שתשמור על החדר מסודר','🔹'],['שיהיה לך שומר בבית','🔹']],ok:'שלא יבואו שודדים לקחת את מה שקיבלת',hint:'אחרי שקיבלת ברכה – צריך לשמור עליה'},
+ {id:'b3',type:'mc',e:'🔗',prompt:'מה הקשר בין "יברכך" ל"וישמרך"?',opts:[['ה\' נותן ברכה, ושומר שאף אחד לא ייקח אותה','🔹'],['אין שום קשר ביניהן','🔹'],['שתיהן אומרות אותו דבר בדיוק','🔹'],['קודם שומרים ואחר כך מברכים','🔹']],ok:'ה\' נותן ברכה, ושומר שאף אחד לא ייקח אותה',hint:'מה עושים עם מתנה יקרה אחרי שמקבלים אותה?'},
+ {id:'b4',type:'fill',s:'"ויחנך" – פירושו: ה\' ייתן לך ___.',words:['חן','כסף','שינה'],ok:'חן',hint:'המילה מסתתרת בתוך "ויחנך"…'}
+]},
+{id:'mishkan',title:'חנוכת המשכן',emoji:'🕍',desc:'העגלות ומתנות הנשיאים',bg:'#eef4fb',bd:'#7fa6d6',badge:'מקימת המשכן',questions:[
+ {id:'m1',type:'mc',e:'📅',prompt:'מתי הוקם המשכן?',opts:[['בראש חודש ניסן','🌸'],['בראש השנה, א׳ בתשרי','🍎'],['בט״ו בשבט','🌳'],['בכ״ה בכסלו','🕎']],ok:'בראש חודש ניסן',hint:'החודש הראשון לחודשי השנה – חודש הגאולה'},
+ {id:'m2',type:'mc',e:'🏺',prompt:'איזו פעולה עשה משה כדי לקדש את המשכן ואת כליו?',opts:[['משח אותם בשמן המשחה','🔹'],['שטף אותם במים','🔹'],['צבע אותם בזהב','🔹'],['הדליק לידם נרות','🔹']],ok:'משח אותם בשמן המשחה',hint:'"וימשח אותו ויקדש אותו"'},
+ {id:'m3',type:'mc',e:'🐂',prompt:'כמה עגלות וכמה בקר הביאו הנשיאים?',opts:[['6 עגלות ו-12 בקר','🔹'],['12 עגלות ו-6 בקר','🔹'],['12 עגלות ו-12 בקר','🔹'],['6 עגלות ו-6 בקר','🔹']],ok:'6 עגלות ו-12 בקר',hint:'עגלה אחת לכל שני נשיאים, ושור אחד לכל נשיא'},
+ {id:'m4',type:'sort',prompt:'מה קיבלה כל משפחה של בני לוי?',hint:'מי שהמשא שלו כבד יותר – קיבל יותר עגלות',
+  cats:[{id:'gershon',l:'בני גרשון',e:'🧵'},{id:'merari',l:'בני מררי',e:'🏗️'},{id:'kehat',l:'בני קהת',e:'🕎'}],
+  items:[{t:'2 עגלות ו-4 בקר',e:'🐂',c:'gershon',h:'לגרשון היו רק בדים – משא קל יותר'},{t:'4 עגלות ו-8 בקר',e:'🐂',c:'merari',h:'למררי היו הקרשים והאדנים הכבדים'},{t:'בלי עגלות – נושאים בכתף',e:'💪',c:'kehat'}]},
+ {id:'m5',type:'mc',e:'🏗️',prompt:'למה בני מררי קיבלו יותר עגלות מבני גרשון?',opts:[['כי המשא שלהם – הקרשים והאדנים – היה כבד יותר','🔹'],['כי הם היו יותר אנשים','🔹'],['כי הם ביקשו יותר','🔹'],['במקרה','🔹']],ok:'כי המשא שלהם – הקרשים והאדנים – היה כבד יותר',hint:'נזכרי מה כל משפחה נשאה'},
+ {id:'m6',type:'mc',e:'🕎',prompt:'"ולבני קהת לא נתן" – למה בני קהת לא קיבלו עגלות?',opts:[['כי הם נשאו את כלי הקודש על הכתף','🔹'],['כי לא נשארו עגלות','🔹'],['כי הם לא רצו','🔹'],['כי הם הלכו ראשונים','🔹']],ok:'כי הם נשאו את כלי הקודש על הכתף',hint:'"כי עבודת הקודש עליהם – בכתף ישאו"'},
+ {id:'m7',type:'mc',e:'🎁',prompt:'אילו שלושה כלים הביא כל נשיא כתרומה למשכן?',opts:[['קערת כסף, מזרק כסף וכף זהב','🔹'],['מנורה, שולחן וארון','🔹'],['שופר, חצוצרה וכינור','🔹'],['כוס, צלחת ומזלג','🔹']],ok:'קערת כסף, מזרק כסף וכף זהב',hint:'שני כלים מכסף ואחד מזהב'},
+ {id:'m8',type:'fill',s:'כל נשיא הביא את הקרבן שלו ב___ אחר – נשיא אחד בכל יום.',words:['יום','שבוע','חודש'],ok:'יום',hint:'12 נשיאים – 12 ימים'}
+]}
+];
+const ALL={id:'all',title:'כל הפרשה יחד',emoji:'📜',badge:'בקיאה בפרשת נשא'};
+const PRAISE=['יישר כוח! 🌟','כל הכבוד! 📜','נהדר! ממשיכות במסע 🐫','יפה מאוד! ⭐','איזו בקיאות! 💡','מצוין! זוכרת כל מילה ✨','מושלם! 👑'];
+const ALMOST=['כמעט!','ניסיון יפה!','עוד קצת!','את בכיוון!'];
+
+// ---------- שמירה מקומית ----------
+const KEY='naso-review-v1';
+let save={leaves:0,done:[],muted:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)save=Object.assign({},save,s)}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+
+// ---------- צלילים (Web Audio) ----------
+let ac=null;
+function tone(f,st,d,type='triangle',v=.12){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A()}if(ac.state==='suspended')ac.resume();const t=ac.currentTime+st,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const snd={
+ tap:()=>!save.muted&&tone(660,0,.08,'triangle',.07),
+ pop:()=>{if(save.muted)return;tone(784,0,.1);tone(1046,.07,.14)},
+ ok:()=>{if(save.muted)return;[523,659,784,1046].forEach((f,i)=>tone(f,i*.09,.28))},
+ no:()=>{if(save.muted)return;tone(392,0,.18,'sine',.08);tone(330,.15,.28,'sine',.07)},
+ win:()=>{if(save.muted)return;[523,659,784,659,784,1046,1318].forEach((f,i)=>tone(f,i*.12,.32))}
+};
+
+// ---------- קונפטי וכוכבים ----------
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n=60){if(reduce)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#fbcb22','#3f8f55','#7dd3fc','#fb923c','#f472b6','#a78bfa'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=4+Math.random()*7;parts.push({x:innerWidth/2,y:innerHeight*.45,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,r:5+Math.random()*6,c:cols[i%cols.length],star:Math.random()<.45,rot:Math.random()*6,life:90+Math.random()*40})}if(!raf)loop()}
+function star(x,y,r){cx.beginPath();for(let i=0;i<10;i++){const rr=i%2?r/2.2:r,a=i*Math.PI/5-Math.PI/2;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath();cx.fill()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0);for(const p of parts){p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=.1;cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;if(p.star)star(p.x,p.y,p.r);else{cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}}cx.globalAlpha=1;raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function bigBurst(){burst(90);setTimeout(()=>burst(70),350);setTimeout(()=>burst(70),700)}
+
+// ---------- עזרים ----------
+const app=document.getElementById('app');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shakeEl(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function updHeader(){document.getElementById('leafNum').textContent=save.leaves;const m=document.getElementById('muteBtn');m.textContent=save.muted?'🔇':'🔊';m.setAttribute('aria-label',save.muted?'הפעלת צלילים':'השתקת צלילים')}
+
+// ---------- מסך הבית ----------
+function home(){
+ S=null;
+ app.innerHTML=`<div class="hero"><div class="big">📜</div><div><h1>מסע בפרשת נשא</h1><p class="lead" style="margin:0">בחרי נושא ויוצאות למסע במדבר! כל תשובה נכונה = אבן חן לאוצר 💎</p></div></div>
+ <button class="all" data-t="all">📜 כל הפרשה יחד ${save.done.includes('all')?'🏆':''}</button>
+ <div class="topics">${TOPICS.map(t=>`<button class="topic" data-t="${t.id}" style="background:${t.bg};border-color:${t.bd}">${save.done.includes(t.id)?'<span class="done-chip">🏅 הושלם</span>':''}<span class="em">${t.emoji}</span><b>${esc(t.title)}</b><small>${esc(t.desc)} · ${t.questions.length} שאלות</small></button>`).join('')}</div>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{snd.tap();start(b.dataset.t)});
+ scrollTo(0,0);
+}
+
+// ---------- מצב סבב ----------
+let S=null;
+function start(id){
+ const topic=id==='all'?Object.assign({},ALL,{questions:TOPICS.reduce((a,t)=>a.concat(t.questions),[])}):TOPICS.find(t=>t.id===id);
+ S={topic,queue:topic.questions,idx:0,missed:[],fixing:false,leaves:0};
+ newQ();
+}
+function newQ(){S.wrongs=0;S.solved=false;S.hint=null;S.st={};const q=S.queue[S.idx];
+ if(q.type==='mc')S.st={opts:shuffle(q.opts),tried:[]};
+ if(q.type==='fill')S.st={words:shuffle(q.words),used:[],placed:null,status:''};
+ if(q.type==='sort')S.st={items:shuffle(q.items),i:0,placed:{},iw:0};
+ render();scrollTo(0,0)}
+
+function trail(){const tot=S.queue.length,done=S.idx+(S.solved?1:0),pct=tot?done/tot*100:0;
+ return `${tot<=16?`<div class="leaves" aria-hidden="true">${S.queue.map((_,i)=>`<span class="${i<done?'':'off'}">💎</span>`).join('')}</div>`:''}
+ <div class="trail"><div class="track"><div class="fill" style="width:${pct}%"></div><span class="bug" style="right:${pct}%">🐫</span></div><span class="chest">${done===tot?'🕍':'⛺'}</span></div>
+ <div class="count">${S.fixing?'סבב תיקון · ':''}שאלה ${Math.min(S.idx+1,tot)} מתוך ${tot}</div>`}
+
+function render(){
+ const q=S.queue[S.idx],st=S.st;let body='',kind='';
+ if(q.type==='mc'){kind='👆 בחרי את התשובה הנכונה';const two=st.opts.every(o=>o[0].length<=14);
+  body=`<div class="q-em">${q.e||''}</div><div class="prompt">${esc(q.prompt)}</div><div class="opts ${two?'two':''}">${st.opts.map((o,i)=>{const right=S.solved&&o[0]===q.ok,tried=st.tried.includes(o[0]),glow=!S.solved&&S.wrongs>=2&&o[0]===q.ok;return `<button class="opt ${right?'right':''} ${tried?'tried':''} ${glow?'glow':''}" data-i="${i}" ${tried||S.solved?'aria-disabled="true"':''}><span class="e">${o[1]}</span><span>${esc(o[0])}</span></button>`}).join('')}</div>`}
+ if(q.type==='fill'){kind='✏️ השלימי את המשפט';const [a,b]=q.s.split('___');const cls=st.status==='ok'?'ok':st.status==='no'?'no':'';
+  body=`<div class="sentence">${esc(a)}<span class="blank ${cls}" id="blank">${st.placed?esc(st.placed):'&nbsp;'}</span>${esc(b)}</div><div class="bank">${st.words.map((w,i)=>{const used=st.used.includes(w)||(S.solved&&w===q.ok)||st.placed===w,glow=!S.solved&&S.wrongs>=2&&w===q.ok;return `<button class="word ${used?'used':''} ${glow?'glow':''}" data-i="${i}">${esc(w)}</button>`}).join('')}</div>`}
+ if(q.type==='sort'){kind='🧺 מייני לקבוצות';const it=st.items[st.i];const n=q.cats.length;
+  body=`<div class="prompt">${esc(q.prompt)}</div>${it?`<div class="item" id="item"><span class="e">${it.e}</span><b>${esc(it.t)}</b><small>פריט ${st.i+1} מתוך ${st.items.length} · לאיזו קבוצה זה שייך?</small></div>`:`<div class="item"><span class="e">🧺</span><b>מיינת הכל!</b></div>`}
+  <div class="cats ${n===3?'c3':''} ${n===5?'c5':''}">${q.cats.map(c=>{const glow=it&&st.iw>=2&&c.id===it.c;return `<button class="cat ${glow?'glow':''}" data-c="${c.id}"><span class="e">${c.e}</span><b>${esc(c.l)}</b><span class="chips">${(st.placed[c.id]||[]).join('')}</span></button>`}).join('')}</div>`}
+ const fb=S.solved?`<div class="good" role="status"><div class="p">${S.praise}</div>${q.x?`<div class="x">${esc(q.x)}</div>`:''}<div class="x">קיבלת אבן חן לאוצר! 💎</div><button class="next" id="next">${S.idx+1<S.queue.length?'לשאלה הבאה ←':'אל המשכן! 🕍'}</button></div>`
+  :S.hint?`<div class="hint" role="status"><span class="e">💡</span><div><b>${S.hint[0]}</b> ${esc(S.hint[1])}</div></div>`:'';
+ app.innerHTML=`${trail()}<div class="card" id="card"><span class="kind">${kind}</span>${body}${fb}</div><button class="ghost" id="home">🏠 חזרה למפה</button>`;
+ bind(q)}
+
+function bind(q){
+ document.getElementById('home').onclick=()=>{snd.tap();home()};
+ const nx=document.getElementById('next');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+ if(S.solved)return;const st=S.st;
+ if(q.type==='mc')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=st.opts[+b.dataset.i];if(st.tried.includes(o[0]))return;snd.tap();
+  if(o[0]===q.ok)solve();else{st.tried.push(o[0]);wrong(q.hint);shakeEl(app.querySelector(`.opt[data-i="${b.dataset.i}"]`))}});
+ if(q.type==='fill')app.querySelectorAll('.word').forEach(b=>b.onclick=()=>{const w=st.words[+b.dataset.i];if(st.placed||st.used.includes(w))return;snd.tap();st.placed=w;
+  if(w===q.ok){st.status='ok';solve()}else{st.status='no';wrong(q.hint);shakeEl(document.getElementById('blank'));setTimeout(()=>{if(S&&S.st===st){st.placed=null;st.status='';st.used.push(w);render()}},900)}});
+ if(q.type==='sort')app.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const it=st.items[st.i];if(!it)return;snd.tap();
+  if(b.dataset.c===it.c){(st.placed[it.c]=st.placed[it.c]||[]).push(it.e);st.i++;st.iw=0;S.hint=null;if(st.i>=st.items.length)solve();else{snd.pop();render()}}
+  else{st.iw++;wrong(it.h||q.hint);shakeEl(document.getElementById('item'))}});
+}
+function wrong(h){snd.no();S.wrongs++;if(!S.missed.includes(S.queue[S.idx].id))S.missed.push(S.queue[S.idx].id);S.hint=[pick(ALMOST),h||'נסי שוב, את יכולה!'];render()}
+function solve(){S.solved=true;S.hint=null;S.praise=pick(PRAISE);save.leaves++;S.leaves++;persist();updHeader();snd.ok();burst();render()}
+function next(){snd.tap();if(S.idx+1<S.queue.length){S.idx++;newQ()}else finish()}
+
+function finish(){
+ const t=S.topic;scrollTo(0,0);
+ if(S.missed.length){
+  app.innerHTML=`<div class="card end"><div class="big">🐫</div><h2>כמעט הגענו למשכן!</h2><p>אספת ${S.leaves} אבני חן במסע הזה 💎</p><p>יש כמה שאלות שכדאי לחזור עליהן – ואז נגיע אל המשכן!</p>
+  <button class="next" id="fix">בואי נתקן יחד את מה שהתפספס! 💪</button><button class="ghost" id="home">🏠 חזרה למפה</button></div>`;
+  document.getElementById('fix').onclick=()=>{snd.tap();const ids=S.missed;S.queue=S.topic.questions.filter(q=>ids.includes(q.id));S.missed=[];S.idx=0;S.fixing=true;newQ()};
+ }else{
+  const ids=t.id==='all'?['all',...TOPICS.map(x=>x.id)]:[t.id];ids.forEach(i=>{if(!save.done.includes(i))save.done.push(i)});persist();
+  app.innerHTML=`<div class="card end"><div class="big">🕍</div><h2>הגעת אל המשכן!</h2><p>השלמת את כל המסע – 100%! יישר כוח! 🎉</p><div class="badge">🏅 ${esc(t.badge)}</div><p>התג נוסף לאוצר שלך 💎</p>
+  <button class="next" id="home2">🏠 חזרה למפה</button><button class="ghost" id="again">🔄 לשחק שוב</button></div>`;
+  document.getElementById('home2').onclick=()=>{snd.tap();home()};document.getElementById('again').onclick=()=>{snd.tap();start(t.id)};
+  snd.win();bigBurst();
+ }
+ const h=document.getElementById('home');if(h)h.onclick=()=>{snd.tap();home()};
+}
+
+// ---------- התיק ----------
+function bag(){
+ snd.tap();const all=[...TOPICS,ALL];const d=document.createElement('div');d.className='modal';
+ d.innerHTML=`<div class="sheet" role="dialog" aria-label="האוצר שלי"><h2>💎 האוצר שלי</h2><div class="leafcount">💎 ${save.leaves} אבני חן</div>
+ <div class="badges">${all.map(t=>{const on=save.done.includes(t.id);return `<div class="bd ${on?'on':'off'}"><span class="e">${on?'🏅':t.emoji}</span><b>${esc(t.badge)}</b><div style="font-size:.85rem">${on?'נאסף!':'עוד לא נאסף'}</div></div>`}).join('')}</div>
+ <button class="next" id="closeBag">סגירה</button><button class="reset" id="reset">איפוס התקדמות</button></div>`;
+ document.body.appendChild(d);const close=()=>d.remove();
+ d.onclick=e=>{if(e.target===d)close()};d.querySelector('#closeBag').onclick=()=>{snd.tap();close()};
+ const r=d.querySelector('#reset');let armed=false;r.onclick=()=>{if(!armed){armed=true;r.textContent='בטוח? לחצי שוב כדי למחוק את כל העלים והתגים';return}save.leaves=0;save.done=[];persist();updHeader();close();if(!S)home()};
+}
+
+document.getElementById('bagBtn').onclick=bag;
+document.getElementById('muteBtn').onclick=()=>{save.muted=!save.muted;persist();updHeader();snd.tap()};
+updHeader();home();
+})();
+</script>
+</body>
+</html>
